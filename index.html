@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardcore — сеть барбершопов в Краснодаре</title>
+  <meta name="description" content="Hardcore — сеть барбершопов в Краснодаре: пр. Чекистов, 38, ул. Красная, 104, ул. Тюляева, 8. Сертифицированные мастера, стрижка и образ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e22b27;
+      --red-deep: #b31b18;
+      --coal: #111214;
+      --coal-2: #191b1e;
+      --steel: #23262a;
+      --line: #2e3238;
+      --white: #f5f3ef;
+      --muted: #a3a8b0;
+      --display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+      --body: "Inter", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--coal);
+      color: var(--white);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .red { color: var(--red); }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(17, 18, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 76px; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--red); background: #fff; flex: none;
+    }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-text { font-family: var(--display); font-size: 30px; line-height: 0.95; letter-spacing: 0.04em; }
+    .logo-text small { display: block; font-family: var(--body); font-weight: 700; font-size: 9.5px; letter-spacing: 0.22em; color: var(--muted); margin-top: 4px; }
+    .nav { display: flex; gap: 28px; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .nav a:hover { color: var(--white); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--red); color: #fff; border: none; cursor: pointer;
+      font-family: var(--body); font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 15px 26px; border-radius: 4px;
+      transition: background .15s ease, transform .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #ff3b36; transform: translateY(-1px); }
+    .btn:active { transform: translateY(1px); }
+    .btn-outline { background: transparent; box-shadow: inset 0 0 0 2px var(--white); color: var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--coal); }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 78% 10%, rgba(226, 43, 39, 0.24), transparent 65%),
+        linear-gradient(180deg, #15171a 0%, var(--coal) 100%);
+      padding: 70px 0 80px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(-45deg, transparent 0 26px, rgba(255,255,255,0.022) 26px 28px);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 46px; align-items: center; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red);
+      border: 1px solid rgba(226,43,39,0.5); padding: 8px 14px; border-radius: 3px; margin-bottom: 24px;
+    }
+    h1 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(64px, 11vw, 148px); line-height: 0.84; letter-spacing: 0.01em;
+      color: var(--white);
+    }
+    h1 span { display: block; color: var(--red); }
+    .hero-sub { margin-top: 26px; max-width: 44ch; color: var(--muted); font-size: 18px; font-weight: 400; }
+    .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 18px; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .hero-badge {
+      position: relative; background: #fff; border-radius: 16px; padding: 22px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5); transform: rotate(-1.5deg);
+    }
+    .hero-badge img { display: block; width: 100%; border-radius: 8px; }
+    .hero-badge::after {
+      content: "est. 2019"; position: absolute; right: 18px; bottom: -20px;
+      font-family: var(--display); font-size: 34px; letter-spacing: 0.08em;
+      background: var(--red); color: #fff; padding: 4px 16px 2px; border-radius: 4px;
+    }
+
+    /* Strip */
+    .strip { background: var(--red); color: #fff; padding: 14px 0; overflow: hidden; }
+    .strip-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 30px; font-family: var(--display); font-size: 21px; letter-spacing: 0.1em; }
+    .strip span::after { content: " //"; opacity: 0.55; }
+
+    /* Sections */
+    .section { padding: 88px 0; }
+    .section-kicker { font-weight: 800; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+    .section h2 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(42px, 6vw, 74px); line-height: 0.95; letter-spacing: 0.02em;
+      margin-bottom: 36px;
+    }
+    .section h2 em { font-style: normal; color: var(--red); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: start; }
+    .about-text { color: #c9ccd2; font-size: 18px; }
+    .about-text p + p { margin-top: 16px; }
+    .about-features { display: grid; gap: 12px; }
+    .about-feature {
+      background: var(--coal-2); border: 1px solid var(--line); border-left: 4px solid var(--red);
+      border-radius: 8px; padding: 18px 20px;
+    }
+    .about-feature h3 { font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: 0.04em; line-height: 1; }
+    .about-feature p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+    /* Addresses */
+    .section-alt { background: var(--coal-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .addresses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .address-card {
+      background: var(--coal); border: 1px solid var(--line); border-radius: 10px; padding: 26px 24px;
+      display: flex; flex-direction: column;
+    }
+    .address-num { font-family: var(--display); font-size: 20px; color: var(--red); letter-spacing: 0.1em; }
+    .address-card h3 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: 0.03em; margin-top: 8px; text-transform: uppercase; }
+    .address-card p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .address-phone {
+      margin-top: 18px; font-weight: 800; font-size: 20px; color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+    .address-phone:hover { color: var(--red); }
+    .address-links { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 4px;
+      border: 1px solid var(--line); color: var(--white);
+    }
+    .chip:hover { border-color: var(--red); color: var(--red); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .gallery-card {
+      background: #fff; border-radius: 12px; padding: 26px; display: grid; place-items: center;
+    }
+    .gallery-card img { width: min(360px, 100%); display: block; border-radius: 8px; }
+    .gallery-side {
+      background: var(--coal-2); border: 1px solid var(--line); border-radius: 12px; padding: 30px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .gallery-side h3 { font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 0.98; letter-spacing: 0.02em; }
+    .gallery-side p { color: var(--muted); font-size: 16px; }
+
+    /* Contacts */
+    .contacts { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 34px; align-items: center; }
+    .contacts p { color: var(--muted); }
+    .contact-rows { margin-top: 24px; display: grid; gap: 12px; }
+    .contact-row { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; flex-wrap: wrap; }
+    .contact-row b { font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--red); letter-spacing: 0.08em; min-width: 44px; }
+    .contact-row a:hover { color: var(--red); }
+    .contacts-card {
+      background: var(--red); border-radius: 12px; padding: 32px; color: #fff;
+    }
+    .contacts-card h3 { font-family: var(--display); font-weight: 400; font-size: 42px; line-height: 0.95; letter-spacing: 0.02em; }
+    .contacts-card p { color: rgba(255,255,255,0.85); margin-top: 12px; font-size: 16px; }
+    .contacts-card .btn { margin-top: 22px; width: 100%; background: #fff; color: var(--coal); }
+    .contacts-card .btn:hover { background: var(--coal); color: #fff; }
+
+    /* Footer */
+    .footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .footer a:hover { color: var(--red); }
+
+    @media (max-width: 960px) {
+      .hero-inner, .about-grid, .contacts, .gallery { grid-template-columns: 1fr; }
+      .addresses { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .hero-badge { max-width: 420px; margin: 10px auto 0; }
+    }
+    @media (max-width: 560px) {
+      .header-inner { height: 66px; }
+      .logo-text { font-size: 25px; }
+      .header-inner .btn { padding: 11px 14px; font-size: 12px; }
+      .section { padding: 62px 0; }
+      .hero { padding: 50px 0 60px; }
+      .hero-badge::after { font-size: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark"><img src="avatar.jpg" alt="Логотип Hardcore Barbershop"></span>
+        <span class="logo-text">Hardcore<small>BARBERSHOP · КРАСНОДАР</small></span>
+      </a>
+      <nav class="nav">
+        <a href="#about">О нас</a>
+        <a href="#addresses">Адреса</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn" href="https://vk.com/hardcorebarbershopkrd" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <span class="tag">Краснодар · сеть барбершопов · est. 2019</span>
+          <h1>Hardcore<span>Barbershop</span></h1>
+          <p class="hero-sub">Качественная стрижка по лучшей цене. Сертифицированные мастера, которые подберут нужный образ на твой каждый день.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://vk.com/hardcorebarbershopkrd" target="_blank" rel="noopener">Записаться в VK</a>
+            <a class="btn btn-outline" href="#addresses">Адреса</a>
+          </div>
+          <p class="hero-note">3 барбершопа в Краснодаре · пр. Чекистов, 38 · ул. Красная, 104 · ул. Тюляева, 8</p>
+        </div>
+        <div class="hero-badge">
+          <img src="avatar.jpg" alt="Hardcore Barbershop — est. 2019">
+        </div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="wrap strip-inner">
+        <span>Стрижка</span>
+        <span>Образ</span>
+        <span>Сертифицированные мастера</span>
+        <span>3 адреса</span>
+        <span>est. 2019</span>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-kicker">О барбершопе</div>
+        <h2>Привет. Ищешь <em>качественную стрижку?</em></h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Тогда тебе к нам. В нашей сети барбершопов работают только сертифицированные специалисты, которые всегда подберут нужный образ на твой каждый день.</p>
+            <p>Hardcore — это мужской формат: без лишней суеты, с понятным результатом и мастерами, которым можно доверить голову. Мы работаем в Краснодаре с 2019 года.</p>
+          </div>
+          <div class="about-features">
+            <div class="about-feature">
+              <h3>Сертифицированные мастера</h3>
+              <p>Специалисты, которые знают форму и умеют работать с любым типом волос.</p>
+            </div>
+            <div class="about-feature">
+              <h3>Образ под вас</h3>
+              <p>Подберём стрижку, которая держит вид без сложной укладки.</p>
+            </div>
+            <div class="about-feature">
+              <h3>Сеть из 3 барбершопов</h3>
+              <p>пр. Чекистов, 38 · ул. Красная, 104 · ул. Тюляева, 8 — выбирайте, куда удобнее.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="addresses">
+      <div class="wrap">
+        <div class="section-kicker">Где нас найти</div>
+        <h2>Три <em>адреса</em> в Краснодаре</h2>
+        <div class="addresses">
+          <article class="address-card">
+            <div class="address-num">01</div>
+            <h3>пр. Чекистов, 38</h3>
+            <p>Юбилейный микрорайон</p>
+            <a class="address-phone" href="tel:+79180185905">8 (918) 018-59-05</a>
+            <div class="address-links">
+              <a class="chip" href="https://yandex.ru/maps/?text=Hardcore%20барбершоп%20Чекистов%2038%20Краснодар" target="_blank" rel="noopener">На карте</a>
+              <a class="chip" href="tel:+79180185905">Позвонить</a>
+            </div>
+          </article>
+          <article class="address-card">
+            <div class="address-num">02</div>
+            <h3>ул. Красная, 104</h3>
+            <p>Центральный округ</p>
+            <a class="address-phone" href="tel:+79892625462">8 (989) 262-54-62</a>
+            <div class="address-links">
+              <a class="chip" href="https://yandex.ru/maps/?text=Hardcore%20барбершоп%20Красная%20104%20Краснодар" target="_blank" rel="noopener">На карте</a>
+              <a class="chip" href="tel:+79892625462">Позвонить</a>
+            </div>
+          </article>
+          <article class="address-card">
+            <div class="address-num">03</div>
+            <h3>ул. Тюляева, 8</h3>
+            <p>Комсомольский микрорайон</p>
+            <a class="address-phone" href="tel:+79186550263">8 (918) 655-02-63</a>
+            <div class="address-links">
+              <a class="chip" href="https://yandex.ru/maps/?text=Hardcore%20барбершоп%20Тюляева%208%20Краснодар" target="_blank" rel="noopener">На карте</a>
+              <a class="chip" href="tel:+79186550263">Позвонить</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-kicker">Наш стиль</div>
+        <h2>Hardcore <em>est. 2019</em></h2>
+        <div class="gallery">
+          <div class="gallery-card">
+            <img src="avatar.jpg" alt="Логотип Hardcore Barbershop">
+          </div>
+          <div class="gallery-side">
+            <div>
+              <h3>Здесь появятся фото ваших работ</h3>
+              <p>Сейчас в блоке — ваш логотип из VK. Пришлите пару фото стрижек и барбершопа — поставлю в галерею.</p>
+            </div>
+            <a class="btn btn-outline" href="https://vk.com/hardcorebarbershopkrd" target="_blank" rel="noopener">Группа ВК</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contacts">
+      <div class="wrap">
+        <div class="contacts">
+          <div>
+            <div class="section-kicker">Контакты</div>
+            <h2>Записаться в <em>Hardcore</em></h2>
+            <p>Позвоните по удобному адресу или напишите в группу ВК — подберём время.</p>
+            <div class="contact-rows">
+              <div class="contact-row"><b>VK</b><a href="https://vk.com/hardcorebarbershopkrd" target="_blank" rel="noopener">vk.com/hardcorebarbershopkrd</a></div>
+              <div class="contact-row"><b>@</b><a href="mailto:hardcorebarbershop@yandex.ru">hardcorebarbershop@yandex.ru</a></div>
+              <div class="contact-row"><b>01</b><a href="tel:+79180185905">пр. Чекистов, 38 — 8 (918) 018-59-05</a></div>
+              <div class="contact-row"><b>02</b><a href="tel:+79892625462">ул. Красная, 104 — 8 (989) 262-54-62</a></div>
+              <div class="contact-row"><b>03</b><a href="tel:+79186550263">ул. Тюляева, 8 — 8 (918) 655-02-63</a></div>
+            </div>
+          </div>
+          <div class="contacts-card">
+            <h3>Готовы к стрижке?</h3>
+            <p>Напишите в группу ВК — ответим и запишем в удобный барбершоп.</p>
+            <a class="btn" href="https://vk.com/hardcorebarbershopkrd" target="_blank" rel="noopener">Написать в VK</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Сеть барбершопов «Hardcore», Краснодар.</span>
+      <span>Сайт сделан за 2 дня — <a href="https://contro908.github.io/justkillmee" target="_blank" rel="noopener">портфолио разработчика</a></span>
+    </div>
+  </footer>
+</body>
+</html>
